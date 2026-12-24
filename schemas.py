@@ -6,14 +6,20 @@ from pydantic import BaseModel, ConfigDict, Field, ValidationError
 NonEmptyText = Annotated[str, Field(min_length=1)]
 
 
-class TextAnalysis(BaseModel):
+class StrictModel(BaseModel):
     model_config = ConfigDict(
         strict=True,
         extra="forbid",
         str_strip_whitespace=True
     )
 
+
+class MeaningResult(StrictModel):
     summary: NonEmptyText
+    key_points: list[NonEmptyText] = Field(min_length=3, max_length=3)
+
+
+class ClassificationResult(StrictModel):
     category: Literal[
         "support",
         "feedback",
@@ -23,11 +29,25 @@ class TextAnalysis(BaseModel):
     ]
     sentiment: Literal["positive", "negative", "neutral"]
     intent: NonEmptyText
-    key_points: list[NonEmptyText] = Field(min_length=3, max_length=3)
+
+
+class TextAnalysis(MeaningResult, ClassificationResult):
+    pass
 
 
 class LLMResponse(TextAnalysis):
     final_answer: NonEmptyText
+
+
+class SelfCheckResult(StrictModel):
+    contradictions: list[NonEmptyText]
+    missing_details: list[NonEmptyText]
+    unsupported_claims: list[NonEmptyText]
+
+
+class ChainResult(LLMResponse):
+    self_check: SelfCheckResult
+    needs_revision: bool
 
 
 class ResponseValidationError(ValueError):

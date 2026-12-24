@@ -149,7 +149,7 @@ if __name__ == "__main__":
     print(f"Валидные ответы: {valid_count}/{total}")
     print(f"Совпадение категорий: {category_matches}/{total}")
 
-    with open("routing_results.json", "w", encoding="utf-8") as file:
+    with open("results/routing_results.json", "w", encoding="utf-8") as file:
         json.dump(results, file, ensure_ascii=False, indent=4)
 
-    print("Результаты сохранены в routing_results.json")
+    print("Результаты сохранены в results/routing_results.json")

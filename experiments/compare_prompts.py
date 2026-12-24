@@ -1,6 +1,6 @@
 import json
 
-from demo import TEST_TEXTS
+from experiments.demo import TEST_TEXTS
 from main import process_text
 
 
@@ -64,10 +64,10 @@ def main():
 
             results.append(record)
 
-    with open("prompt_comparison_day04.json", "w", encoding="utf-8") as file:
+    with open("results/prompt_comparison_day04.json", "w", encoding="utf-8") as file:
         json.dump(results, file, ensure_ascii=False, indent=4)
 
-    print("\nРезультаты сохранены в prompt_comparison_day04.json")
+    print("\nРезультаты сохранены в results/prompt_comparison_day04.json")
 
 
 if __name__ == "__main__":
